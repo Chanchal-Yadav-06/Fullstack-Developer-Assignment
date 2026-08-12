@@ -1,0 +1,36 @@
+### Health check
+GET http://localhost:8000/health
+
+### Send a message (starts a new conversation)
+POST http://localhost:8000/api/chat
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "message": "Hi, my order hasn't arrived yet."
+}
+
+### Send a follow-up message (replace conversation_id with the id you got above)
+POST http://localhost:8000/api/chat
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "message": "It's been 5 days now.",
+  "conversation_id": 1
+}
+
+### Get conversation history (replace 1 with your conversation_id)
+GET http://localhost:8000/api/chat/history/1
+
+### Delete a message (replace 1 with a message id)
+DELETE http://localhost:8000/api/chat/history/1
+
+### Validation error example (empty message should return 422)
+POST http://localhost:8000/api/chat
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "message": ""
+}
